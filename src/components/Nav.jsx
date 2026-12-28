@@ -7,12 +7,8 @@ export default function Nav() {
     () => document.documentElement.dataset.theme === "light",
   );
   function toggle() {
-    const theme = light ? "dark" : "light";
-    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.theme = light ? "dark" : "light";
     setLight(!light);
-    try {
-      localStorage.setItem("theme", theme);
-    } catch {}
   }
   return (
     <header className="site-head wrap">

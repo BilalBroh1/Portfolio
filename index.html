@@ -8,11 +8,9 @@
       content="Bilal Brohi, software engineering student in Toronto. Explore interactive software projects, demos and engineering notes."
     />
     <script>
-      try {
-        if (localStorage.getItem("theme") === "dark") {
-          document.documentElement.dataset.theme = "dark";
-        }
-      } catch {}
+      const hour = new Date().getHours();
+      document.documentElement.dataset.theme =
+        hour >= 7 && hour < 19 ? "light" : "dark";
     </script>
     <title>Bilal Brohi | Software Engineering Student</title>
     <link rel="icon" type="image/png" href="/images/favicon.png" />
