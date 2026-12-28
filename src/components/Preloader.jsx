@@ -8,27 +8,20 @@ let hasPlayed = false;
 
 /**
  * Intro curtain: the name reveals letter-by-letter on a black field, then the
- * whole panel lifts away. Calls onDone just before lifting so the hero can
- * start animating underneath it.
+ * whole panel lifts away.
  */
-export default function Preloader({ onDone }) {
+export default function Preloader() {
   const reduced = useReducedMotion();
   const [visible, setVisible] = useState(() => !reduced && !hasPlayed);
 
   useEffect(() => {
-    if (!visible) {
-      onDone();
-      return;
-    }
+    if (!visible) return;
     hasPlayed = true;
-    const done = setTimeout(onDone, 1500);
     const hide = setTimeout(() => setVisible(false), 1600);
     return () => {
-      clearTimeout(done);
       clearTimeout(hide);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [visible]);
 
   const letters = person.name.split("");
 
@@ -36,6 +29,7 @@ export default function Preloader({ onDone }) {
     <AnimatePresence>
       {visible && (
         <motion.div
+          aria-hidden="true"
           className="fixed inset-0 z-[90] flex items-center justify-center bg-coal"
           exit={{ y: "-100%" }}
           transition={{ duration: 0.9, ease: EASE }}
@@ -48,7 +42,11 @@ export default function Preloader({ onDone }) {
                   className="font-serif text-4xl text-paper md:text-6xl"
                   initial={{ y: "120%" }}
                   animate={{ y: "0%" }}
-                  transition={{ duration: 0.7, delay: 0.15 + i * 0.04, ease: EASE }}
+                  transition={{
+                    duration: 0.7,
+                    delay: 0.15 + i * 0.04,
+                    ease: EASE,
+                  }}
                 >
                   {letter === " " ? " " : letter}
                 </motion.span>

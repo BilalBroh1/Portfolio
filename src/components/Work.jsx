@@ -1,101 +1,88 @@
-import { useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import { motion, useMotionValue, useSpring } from "framer-motion";
-import { projects } from "../data/content.js";
-import Reveal, { EASE } from "./Reveal.jsx";
-import AnimatedText from "./AnimatedText.jsx";
-import Mockup from "./Mockup.jsx";
+import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { projects } from "../data/content";
+import Demo from "./Demo";
+const featured = projects.slice(0, 3);
 
-function ProjectRow({ project, index, onHover }) {
+function ProjectIcon({ slug }) {
+  const paths = {
+    gridsite: "M2 19h20M2 13l5-6 5 6 4-9 6 5M2 16l6-5 5 5 5-7 4 4",
+    caddie: "M10 18V2l10 4-10 4M6 15c-7 2-4 6 5 6s13-4 4-6",
+    "digit-reader": "M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M8 8h8l-5 9",
+    "battery-pack-soh": "M2 6h17v12H2zM22 10v4M6 10v4m4-4v4m4-4v4",
+  };
   return (
-    <Reveal delay={index * 0.08} y={24}>
-      <Link
-        to={`/work/${project.slug}`}
-        data-cursor="view"
-        onMouseEnter={() => onHover(index)}
-        onMouseLeave={() => onHover(null)}
-        className="group relative block overflow-hidden border-t border-line last:border-b"
-      >
-        {/* Ink fill that sweeps up on hover */}
-        <span className="absolute inset-0 origin-bottom scale-y-0 bg-ink transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100" />
-
-        <div className="relative grid items-baseline gap-2 px-2 py-10 transition-colors duration-300 group-hover:text-paper md:grid-cols-[4rem_1fr_auto] md:gap-8 md:px-4">
-          <span className="font-mono text-xs text-muted transition-colors duration-300 group-hover:text-paper/50">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-
-          <div>
-            <h3 className="font-serif text-4xl tracking-[-0.02em] transition-transform duration-500 ease-out group-hover:translate-x-3 md:text-6xl">
-              {project.title}
-            </h3>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-muted transition-colors duration-300 group-hover:text-paper/60">
-              {project.description}
-            </p>
-          </div>
-
-          <div className="flex items-baseline gap-6 md:flex-col md:items-end md:gap-2">
-            <span className="font-mono text-xs tracking-[0.16em] uppercase">
-              {project.type}
-            </span>
-            <span className="font-mono text-[11px] text-muted transition-colors duration-300 group-hover:text-paper/50">
-              {project.tags.join(" / ")}
-            </span>
-          </div>
-        </div>
-      </Link>
-    </Reveal>
+    <svg
+      viewBox="0 0 24 24"
+      width="26"
+      height="26"
+      strokeWidth="1.5"
+      stroke="currentColor"
+      fill="none"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <path d={paths[slug]} />
+    </svg>
   );
 }
 
 export default function Work() {
-  const sectionRef = useRef(null);
-  const [active, setActive] = useState(null);
-
-  // Preview panel trails the cursor on desktop
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 150, damping: 20, mass: 0.5 });
-  const springY = useSpring(y, { stiffness: 150, damping: 20, mass: 0.5 });
-
-  const onMouseMove = (e) => {
-    const rect = sectionRef.current.getBoundingClientRect();
-    x.set(e.clientX - rect.left);
-    y.set(e.clientY - rect.top);
-  };
-
+  const { state } = useLocation();
+  const [project, select] = useState(
+    () => featured.find((p) => p.slug === state?.selected) ?? featured[1],
+  );
+  const path = "/work/" + project.slug;
   return (
-    <section id="work" className="mx-auto max-w-6xl px-6 py-28">
-      <Reveal>
-        <p className="font-mono text-xs tracking-[0.28em] text-muted uppercase">
-          01 — Selected work
-        </p>
-      </Reveal>
-      <AnimatedText
-        text="Projects I've Recently Worked On"
-        className="mt-4 font-serif text-4xl tracking-[-0.02em] md:text-6xl"
-      />
-
-      <div ref={sectionRef} onMouseMove={onMouseMove} className="relative mt-16">
-        {projects.map((project, i) => (
-          <ProjectRow key={project.title} project={project} index={i} onHover={setActive} />
-        ))}
-
-        <motion.div
-          aria-hidden
-          className="pointer-events-none absolute left-0 top-0 z-10 hidden w-[24rem] lg:block"
-          style={{ x: springX, y: springY, translateX: "2rem", translateY: "-50%" }}
-          animate={{
-            opacity: active !== null ? 1 : 0,
-            scale: active !== null ? 1 : 0.9,
-            rotate: active !== null ? -2 : 0,
-          }}
-          transition={{ duration: 0.35, ease: EASE }}
-        >
-          <div className="aspect-[16/10] overflow-hidden border border-line bg-panel shadow-[0_32px_64px_-24px_rgba(0,0,0,0.35)]">
-            {active !== null && <Mockup variant={projects[active].mockup} />}
+    <>
+      <section className="split" id="work" aria-label="Selected work">
+        <div className="picker">
+          <h2 className="eyebrow">Selected work</h2>
+          {featured.map((p) => (
+            <button
+              key={p.slug}
+              aria-pressed={p === project}
+              onClick={() => select(p)}
+            >
+              <span>
+                {p.title}
+                <small>{p.type}</small>
+              </span>
+            </button>
+          ))}
+        </div>
+        <article className="playground">
+          <div className="row">
+            <h3>{project.demo}</h3>
+            <div className="tools">
+              <Link className="play" to={path + "#video"}>
+                Video
+              </Link>
+              <Link className="details-link" to={path}>
+                View project →
+              </Link>
+            </div>
           </div>
-        </motion.div>
-      </div>
-    </section>
+          <Demo key={project.slug} slug={project.slug} />
+          <div className="stack">Simulation · {project.tags.join(" · ")}</div>
+        </article>
+      </section>
+      <section id="more" className="section">
+        <h2 className="eyebrow">More projects</h2>
+        <div className="more-grid">
+          {projects.slice(3).map((p) => (
+            <Link key={p.slug} to={"/work/" + p.slug}>
+              <ProjectIcon slug={p.slug} />
+              <div>
+                <h3>{p.title}</h3>
+                <p>{p.description}</p>
+              </div>
+              <span aria-hidden="true">→</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }

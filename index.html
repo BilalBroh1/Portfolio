@@ -1,18 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Portfolio of a third-year software engineering student — projects, writing, and ways to get in touch."
+      content="Bilal Brohi, software engineering student in Toronto. Explore interactive software projects, demos and engineering notes."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch {}
+    </script>
     <title>Bilal Brohi | Software Engineering Student</title>
     <link rel="icon" type="image/png" href="/images/favicon.png" />
 
@@ -21,7 +22,7 @@
     <meta property="og:title" content="Bilal Brohi | Software Engineering Student" />
     <meta
       property="og:description"
-      content="Portfolio of a third year software engineering student | projects and ways to get in touch."
+      content="Bilal Brohi, software engineering student in Toronto. Explore interactive software projects, demos and engineering notes."
     />
     <meta property="og:image" content="https://bilalbrohi.com/images/OpenGraphImage.png" />
     <meta property="og:image:width" content="1200" />
@@ -33,7 +34,7 @@
     <meta name="twitter:title" content="Bilal Brohi | Software Engineering Student" />
     <meta
       name="twitter:description"
-      content="Portfolio of a third year software engineering student | projects and ways to get in touch."
+      content="Bilal Brohi, software engineering student in Toronto. Explore interactive software projects, demos and engineering notes."
     />
     <meta name="twitter:image" content="https://bilalbrohi.com/images/OpenGraphImage.png" />
   </head>

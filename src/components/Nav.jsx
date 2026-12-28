@@ -1,65 +1,58 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useMotionValueEvent, useScroll } from "framer-motion";
-import { person } from "../data/content.js";
-import { EASE } from "./Reveal.jsx";
-
-// Hash links route through "/" so they also work from project pages
-const links = [
-  { label: "Work", href: "/#work", index: "01" },
-  { label: "Now", href: "/#now", index: "02" },
-  { label: "About", href: "/#about", index: "03" },
-  { label: "Contact", href: "/#contact", index: "04" },
-];
+import { person } from "../data/content";
 
 export default function Nav() {
-  const { scrollY } = useScroll();
-  const [hidden, setHidden] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setHidden(y > prev && y > 160);
-    setScrolled(y > 24);
-  });
-
+  const [light, setLight] = useState(
+    () => document.documentElement.dataset.theme === "light",
+  );
+  function toggle() {
+    const theme = light ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
+    setLight(!light);
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {}
+  }
   return (
-    <motion.header
-      animate={{ y: hidden ? "-110%" : "0%" }}
-      transition={{ duration: 0.45, ease: EASE }}
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled
-          ? "bg-paper/80 backdrop-blur-md border-b border-line"
-          : "bg-transparent border-b border-transparent"
-      }`}
-    >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-        <Link to="/" className="font-mono text-sm font-medium tracking-[0.18em] uppercase">
-          {person.name}
-          <span className="text-muted"> — {person.initials}©</span>
-        </Link>
-
-        <div className="hidden items-center gap-9 md:flex">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              to={link.href}
-              className="group relative font-mono text-xs tracking-[0.16em] text-ink/70 uppercase transition-colors hover:text-ink"
-            >
-              <span className="mr-1 text-[0.6rem] text-muted">{link.index}</span>
-              {link.label}
-              <span className="absolute -bottom-1 left-0 h-px w-0 bg-ink transition-all duration-300 group-hover:w-full" />
-            </Link>
-          ))}
-        </div>
-
-        <Link
-          to="/#contact"
-          className="border border-ink/30 px-5 py-2 font-mono text-xs tracking-[0.16em] uppercase transition-colors duration-300 hover:bg-ink hover:text-paper"
+    <header className="site-head wrap">
+      <Link className="brand" to="/" aria-label={person.name + " home"} />
+      <nav aria-label="Main">
+        <Link to="/#work">Work</Link>
+        <Link to="/#about">About</Link>
+        <a
+          className="external"
+          href="/resume.pdf"
+          target="_blank"
+          rel="noreferrer"
         >
-          Get in touch
-        </Link>
+          Résumé
+        </a>
+        <Link to="/#contact">Contact</Link>
+        <button
+          aria-label={light ? "Use dark theme" : "Use light theme"}
+          onClick={toggle}
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            aria-hidden="true"
+          >
+            {light ? (
+              <path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z" />
+            ) : (
+              <>
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2m0-16-2 2M6 18l-2 2" />
+              </>
+            )}
+          </svg>
+        </button>
       </nav>
-    </motion.header>
+    </header>
   );
 }

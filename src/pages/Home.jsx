@@ -1,25 +1,21 @@
-import { useState } from "react";
-import Preloader from "../components/Preloader.jsx";
-import Hero from "../components/Hero.jsx";
-import Work from "../components/Work.jsx";
-import Now from "../components/Now.jsx";
-import About from "../components/About.jsx";
-import Contact from "../components/Contact.jsx";
+import { useEffect } from "react";
+import Preloader from "../components/Preloader";
+import Work from "../components/Work";
+import About from "../components/About";
+import Hero from "../components/Hero";
 
 export default function Home() {
-  // Hero entrance waits for the preloader curtain to lift
-  const [ready, setReady] = useState(false);
-
+  useEffect(() => {
+    document.title = "Bilal Brohi | Software Engineering Student";
+  }, []);
   return (
     <>
-      <Preloader onDone={() => setReady(true)} />
-      <main>
-        <Hero ready={ready} />
+      <Preloader />
+      <main className="wrap">
+        <Hero />
         <Work />
-        <Now />
         <About />
       </main>
-      <Contact />
     </>
   );
 }

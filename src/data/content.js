@@ -1,155 +1,138 @@
-
 export const person = {
-  // Your name and the two-letter mark shown in the nav logo
   name: "Bilal Brohi",
   initials: "BB",
-  role: "Software Engineering Student",
-  // The big serif headline in the hero. Keep it short and human.
-  // Wrap words in *asterisks* to render them in italic serif.
-  headline: "I build practical software that turns ideas into usable products.",
-  // One or two sentences under the headline
-  intro:
-    "I'm a third year software engineering student who cares about clean architecture, thoughtful interfaces, and shipping quality software.",
-  location: "Toronto, Canada",
   email: "Bilalbrohi614@gmail.com",
-  socials: [
-    { label: "GitHub", url: "https://github.com/BilalBroh1" },
-    { label: "LinkedIn", url: "https://www.linkedin.com/in/bilal-b-83b4b62a7/" },
-    { label: "Resume", url: "/resume.pdf" },
-  ],
+  github: "https://github.com/BilalBroh1",
+  linkedin: "https://www.linkedin.com/in/bilal-b-83b4b62a7/",
 };
 
-export const about = {
-  paragraphs: [
-    "I’m a third-year Software Engineering student at Ontario Tech University, working toward my Bachelor of Engineering degree. I have experience building full-stack web applications, working with databases and APIs, and completing technical projects in areas such as artificial intelligence, operating systems, networking, and cloud technologies. I enjoy taking ideas from concept to implementation, focusing on both system design and user experience.",
-    "Outside of coursework, I work on personal projects, experiment with electronics, computer vision and embedded systems, and design parts in Fusion 360. I’m currently seeking internship and opportunities where I can contribute to meaningful projects, learn from experienced engineers, and continue growing as a software engineer.",
-  ],
-  // Quick facts shown beside the about text
-  facts: [
-    { label: "Currently", value: "3rd year, B.Eng Software Engineering" },
-    { label: "Focus", value: "Web development, Automation, AI, Computer Vision" },
-    { label: "Looking for", value: "Fall 2026 internships" },
-    { label: "Based in", value: "Toronto, Canada" },
-  ],
-};
-
-// Shown in the "Toolkit" list in the About section
-export const skills = [
-  "JavaScript",
-  "TypeScript",
-  "React",
-  "Node.js",
-  "Python",
-  "Java",
-  "SQL",
-  "Git",
-  "REST APIs",
-  "Tailwind CSS",
-  "Docker",
-  "Agile",
-  "Pandas",
-  "NumPy",
-  "OpenCV",
-  "TensorFlow",
-  "PyTorch",
-  "Flask",
-  "AWS",
-  "C++"
-];
-
-
-export const now = [
-  {
-    icon: "award",
-    status: "Pursuing",
-    title: "Machine Learning Specialization",
-    note: "Working through **Stanford University**'s Machine Learning Specialization to deepen my ML fundamentals.",
-  },
-  {
-    icon: "code",
-    status: "Building",
-    title: "GroupFlow",
-    note: "Working with a team of engineers to change the way group work gets done.",
-    link: "https://groupflow.ca/",
-  },
-  {
-    icon: "briefcase",
-    status: "Applying",
-    title: "Fall 2026 internships",
-    note: "Looking for a software engineering internship for Fall 2026 where I can ship real things.",
-  },
-];
-
-/**
- * Your projects. The layout supports 1–4 of these.
- * Clicking a project opens its own page at /work/<slug>.
- *
- *  - `slug`      URL for the detail page (lowercase, no spaces)
- *  - `github`    link shown on the detail page's "View source" button
- *  - `video`     demo video for the detail page. Either a file you drop in
- *                the public folder (e.g. "/videos/coursely.mp4") or a
- *                YouTube / Vimeo link. Leave "" to show a coming-soon panel.
- *  - `overview`  paragraphs describing the project on its detail page
- *  - `highlights` bullet list of the best features / things you learned
- *  - `mockup`    placeholder artwork: "dashboard" | "mobile" | "editor" | "chart"
- */
 export const projects = [
+  {
+    slug: "folio",
+    title: "Folio",
+    type: "Document review",
+    demo: "Review an invoice",
+    description:
+      "Turn receipts and invoices into searchable records, with a review step for uncertain fields.",
+    tags: ["FastAPI", "React", "PostgreSQL", "Docker"],
+    github: person.github + "/Folio",
+    overview:
+      "A misread invoice number can make a payment hard to trace. Folio keeps the original document beside seven extracted fields so a reviewer can check a questionable value before approving it.",
+    implementation:
+      "A FastAPI service validates the extracted fields and checks totals. PostgreSQL stores the documents, corrections and benchmark runs. The workspace supports Gemini and OpenAI for extraction, plus a local text parser.",
+    result:
+      "The local parser matched 1,690 of 1,750 fields across 250 synthetic text documents and flagged all 80 deliberately mismatched totals.",
+    instruction:
+      "Compare the extracted number with the invoice, correct the last character and approve the record.",
+  },
+  {
+    slug: "pulse",
+    title: "Pulse",
+    type: "API monitoring",
+    demo: "Payments API",
+    description:
+      "Track response times across three simulated services and follow an incident from detection through recovery.",
+    tags: ["FastAPI", "React", "PostgreSQL", "Prometheus", "Grafana"],
+    github: person.github + "/Pulse",
+    overview:
+      "An API can return successful responses and still keep customers waiting. Pulse tracks uptime, errors and 95th-percentile latency separately so slow requests surface even when uptime looks fine.",
+    implementation:
+      "The monitoring service checks each API every two seconds. Two consecutive unhealthy checks open an incident. The dashboard shows its history, and Prometheus and Grafana expose the underlying metrics.",
+    result:
+      "In a local test, Pulse detected all 12 injected faults with no duplicate incidents. Median detection time was 3.9 seconds.",
+    instruction:
+      "Inject latency to trigger an alert, then restore the service. This simulation speeds up the checks.",
+  },
+  {
+    slug: "relay",
+    title: "Relay",
+    type: "Payment simulator",
+    demo: "Payment retries",
+    description:
+      "See what happens when ten requests try to move the same $125 at once.",
+    tags: ["Python", "FastAPI", "PostgreSQL", "Redis", "Docker"],
+    github: person.github + "/Relay",
+    overview:
+      "When a payment request times out, a client may retry it before it knows whether the first transfer succeeded. Relay simulates this race across three API workers using fictional balances.",
+    implementation:
+      "A unique idempotency key ties retries to one transfer. PostgreSQL locks accounts in a consistent order and commits the debit and credit together. A reconciliation check compares balances with ledger entries.",
+    result:
+      "In a local benchmark with 25 concurrent requests, Relay settled 3,000 transfers without a reconciliation failure. Median throughput across three runs was 227 transfers per second.",
+    instruction:
+      "Run the batch with one shared payment key. Then uncheck the box and compare the amount that moves when each request has a different key.",
+  },
+  {
+    slug: "gridsite",
+    title: "Gridsite",
+    type: "Energy forecasting",
+    demo: "Ontario electricity demand",
+    description:
+      "How much does a better weather forecast improve a week of electricity demand predictions?",
+    tags: ["Python", "PyTorch", "scikit-learn", "Pandas"],
+    overview:
+      "Our team used four weeks of hourly demand to predict Ontario’s next 168 hours. We paired IESO demand data with weather observations from Toronto Pearson and compared a last-week baseline, Ridge regression, an LSTM and a Transformer.",
+    implementation:
+      "I built the last-week and Ridge baselines, tuned Ridge regularization and varied the weather forecast error. I also analyzed errors by day, hour, month and holiday and checked the web demo against the prediction script.",
+    result:
+      "On the 2023 validation set, adding a simulated weather forecast reduced Ridge’s mean absolute error from 755.0 to 611.1 MW. Perfect weather information served as an upper bound on what the forecasts could offer.",
+    instruction:
+      "Compare weather inputs for Ridge and the revised LSTM. Values are mean absolute errors from three validation runs. Lower is better.",
+  },
+  {
+    slug: "caddie",
+    title: "Caddie",
+    type: "Conversational booking",
+    demo: "Plan a round",
+    description:
+      "Book a tee time through a conversation using speech, typed answers or quick replies.",
+    tags: ["JavaScript", "Web Speech API", "CSS", "Node.js"],
+    github: "https://github.com/Huzaifa-Farhan/caddie-golf-avatar",
+    overview:
+      "Caddie guides golfers through a demo booking at two Durham Region courses. A running summary shows the selected time, group size, equipment and estimated price as the conversation progresses.",
+    implementation:
+      "The team prototype accepts several details in one reply and asks for clarification when an answer is ambiguous. Changing a course clears incompatible choices while preserving answers that still apply.",
+    result:
+      "The entire booking flow works without a microphone. Golfers can edit an answer, review a spoken or written recap and export the confirmed demo booking to a calendar.",
+    instruction:
+      "Choose a course and group size to estimate green fees in Canadian dollars before tax. This preview makes no reservation.",
+  },
   {
     slug: "digit-reader",
     title: "DigitReader",
+    type: "Computer vision",
+    demo: "Draw a digit",
     description:
-      "A convolutional neural network that reads handwritten digits, with a canvas web app for drawing a digit and getting a live prediction.",
+      "Sketch a number and see how a neural network interprets your handwriting.",
     tags: ["Python", "PyTorch", "Flask", "NumPy"],
-    type: "Computer Vision",
-    year: "2026",
-    github: "https://github.com/BilalBroh1",
-    video: "/videos/digitreader.mp4",
-    overview: [
-      "DigitReader is a convolutional neural network trained on the MNIST dataset to recognize handwritten digits. The PyTorch model two convolutional layers with max pooling and dropout feeding a small classifier head is trained with Adam and cross-entropy loss, reaching 98%+ accuracy on the 10,000 image test set.",
-      "A Flask web app wraps the trained model: you draw a digit on a canvas and the server crops the ink, scales it, and centres it by centre of mass to match how the original MNIST images were produced, then returns the prediction with per digit confidence scores.",
-    ],
-    highlights: [
-      "Two layer CNN with dropout regularization trained end to end in PyTorch",
-      "98%+ accuracy on MNIST's 10,000 held-out test images",
-      "Canvas drawings preprocessed MNIST style cropped, rescaled, and centred by centre of mass for reliable real world input",
-      "Flask REST endpoint returning a live per-digit probability breakdown",
-    ],
-    mockup: "dashboard",
+    github: person.github + "/handwritten-digit-recognizer",
+    overview:
+      "DigitReader turns freehand strokes into a prediction from zero to nine. The original Flask application crops the ink, resizes it and centers it before passing it to a two-layer convolutional network.",
+    implementation:
+      "I trained the PyTorch classifier on MNIST using dropout, Adam and cross-entropy loss. The API returns probabilities for all ten classes so the interface can show close calls.",
+    result:
+      "The original CNN exceeded 98% accuracy on 10,000 MNIST test images. This page uses a separate lightweight model trained on downsampled MNIST digits for local inference.",
+    instruction:
+      "Draw a single digit with your mouse or finger. Release to compare the top predictions. Nothing leaves your browser.",
   },
   {
     slug: "battery-pack-soh",
     title: "BatteryPackSOH",
+    type: "Battery diagnostics",
+    demo: "Pack health",
     description:
-      "Predicts the state of health of lithium ion battery packs from pulse test voltages, with an interactive console and battery assistant.",
+      "Explore how pulse-test voltages help estimate a retired lithium-ion battery’s state of health.",
     tags: ["Python", "scikit-learn", "Pandas", "Flask"],
-    type: "Machine Learning",
-    year: "2025",
-    github: "https://github.com/BilalBroh1",
-    video: "/videos/batterypacksoh.mp4",
-    overview: [
-      "BatteryPackSOH estimates how much usable life is left in retired lithium ion battery packs from a single pulse test. Trained on the PulseBat dataset, a regression model over 21 pulse voltages plus state of energy predicts each pack's state of health, reaching an R² of 0.95 on held out packs.",
-      "A web console lets you enter pack voltages or load a real sample from the test split, classifies the pack as healthy or degraded against a configurable threshold, and pairs the result with a battery assistant that explains what the numbers mean.",
-    ],
-    highlights: [
-      "R² of 0.95 and mean absolute error of ~0.014 SOH on the held out test split",
-      "Pandas preprocessing pipeline over the PulseBat retired-pack dataset",
-      "Configurable health threshold separating healthy packs from end of life ones",
-      "Chat assistant that interprets each prediction and answers battery questions",
-    ],
-    mockup: "chart",
+    github: person.github + "/BatteryPackSOH",
+    overview:
+      "The application estimates how much of a pack’s original capacity remains after use. A reviewer can load pulse-test data, compare an estimate with a known measurement and set a threshold for the classification.",
+    implementation:
+      "A linear regression model learns from 21 voltage readings and the pack’s state of energy in the PulseBat dataset. The original Flask console also includes an assistant to explain the prediction.",
+    result:
+      "The model achieved an R² of 0.95 on the held-out split. The samples below use predictions from the same training procedure and split.",
+    instruction:
+      "Switch between test packs, then move the cutoff to see how the same prediction can lead to a different classification.",
   },
-  // ── Add up to two more projects here when they're ready ──
-  // {
-  //   slug: "project-three",
-  //   title: "Project Three",
-  //   description: "One sentence on what it does and why it's interesting.",
-  //   tags: ["Tech", "Stack"],
-  //   type: "Web App",
-  //   year: "2026",
-  //   github: "https://github.com/yourusername/project-three",
-  //   video: "",
-  //   overview: ["A paragraph about the project."],
-  //   highlights: ["A standout feature"],
-  //   mockup: "editor",
-  // },
-];
+].map((project) => ({
+  ...project,
+  video: "/videos/" + project.slug.replaceAll("-", "") + ".mp4",
+}));
