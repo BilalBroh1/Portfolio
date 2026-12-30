@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { projects } from "../data/content";
 import Demo from "../components/Demo";
+import FollowerArm from "../components/FollowerArm";
 
 export default function ProjectPage() {
   const { slug } = useParams();
@@ -74,6 +75,7 @@ export default function ProjectPage() {
         <div>
           <h2 className="eyebrow">About the project</h2>
           <p>{project.tags.join(" · ")}</p>
+          {slug === "so101" && <FollowerArm />}
         </div>
         <div className="prose">
           <h3>What it does</h3>
