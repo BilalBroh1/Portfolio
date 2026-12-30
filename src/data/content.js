@@ -9,6 +9,7 @@ export const person = {
 export const projects = [
   {
     slug: "folio",
+    featured: true,
     title: "Folio",
     type: "Document review",
     demo: "Review an invoice",
@@ -27,6 +28,7 @@ export const projects = [
   },
   {
     slug: "pulse",
+    featured: true,
     title: "Pulse",
     type: "API monitoring",
     demo: "Payments API",
@@ -45,6 +47,7 @@ export const projects = [
   },
   {
     slug: "relay",
+    featured: true,
     title: "Relay",
     type: "Payment simulator",
     demo: "Payment retries",
@@ -60,6 +63,25 @@ export const projects = [
       "In a local benchmark with 25 concurrent requests, Relay settled 3,000 transfers without a reconciliation failure. Median throughput across three runs was 227 transfers per second.",
     instruction:
       "Run the batch with one shared payment key. Then uncheck the box and compare the amount that moves when each request has a different key.",
+  },
+  {
+    slug: "ldm2im",
+    featured: true,
+    title: "LDM2IM",
+    type: "LiDAR point cloud viewer",
+    demo: "Alpine Ridge",
+    description:
+      "Explore a LiDAR scan in 3D, inspect individual measurements and export the points you want to keep.",
+    tags: ["JavaScript", "Three.js", "WebGL", "Vite"],
+    github: person.github + "/LDM2IM",
+    overview:
+      "LDM2IM stands for LiDAR Dot Map to Interactive Model. It turns a scanner’s distance readings into a 3D map. You can orbit a scene, look straight down to see a floor plan or select a single point to check its coordinates. Scans stay on your device.",
+    implementation:
+      "For an ESP32 scan, the viewer uses each reading’s pan angle, tilt angle and distance to calculate its 3D position. Three.js draws the points individually so gaps in the scan stay visible. Color can show elevation, distance or signal strength.",
+    result:
+      "The full viewer supports files with up to two million points. You can filter out weak readings and duplicates, then export the remaining points as CSV or PLY.",
+    instruction:
+      "Drag to orbit the generated landscape. Tap a point to check its elevation, or switch to the top view to trace the river.",
   },
   {
     slug: "gridsite",

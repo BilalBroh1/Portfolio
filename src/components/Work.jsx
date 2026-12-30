@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { projects } from "../data/content";
 import Demo from "./Demo";
-const featured = projects.slice(0, 3);
+const featured = projects.filter((p) => p.featured);
+const more = projects.filter((p) => !p.featured);
 
 function ProjectIcon({ slug }) {
   const paths = {
@@ -65,13 +66,16 @@ export default function Work() {
             </div>
           </div>
           <Demo key={project.slug} slug={project.slug} />
-          <div className="stack">Simulation · {project.tags.join(" · ")}</div>
+          <div className="stack">
+            {project.slug === "ldm2im" ? "Project" : "Simulation"} ·{" "}
+            {project.tags.join(" · ")}
+          </div>
         </article>
       </section>
       <section id="more" className="section">
         <h2 className="eyebrow">More projects</h2>
         <div className="more-grid">
-          {projects.slice(3).map((p) => (
+          {more.map((p) => (
             <Link key={p.slug} to={"/work/" + p.slug}>
               <ProjectIcon slug={p.slug} />
               <div>

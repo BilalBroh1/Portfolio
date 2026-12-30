@@ -14,7 +14,10 @@ export default function ProjectPage() {
   const next = projects[(index + 1) % projects.length];
   return (
     <main className="wrap project" key={slug}>
-      <Link to={index < 3 ? "/#work" : "/#more"} state={{ selected: slug }}>
+      <Link
+        to={project.featured ? "/#work" : "/#more"}
+        state={{ selected: slug }}
+      >
         ← All projects
       </Link>
       <div className="intro">

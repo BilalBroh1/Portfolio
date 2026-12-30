@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import samples from "../data/battery.json";
 
 const DigitReader = lazy(() => import("./DigitReader"));
+const LDM2IM = lazy(() => import("./LDM2IM"));
 
 function Folio() {
   const [number, setNumber] = useState("FS-104B");
@@ -389,6 +390,7 @@ const demos = {
   folio: Folio,
   pulse: Pulse,
   relay: Relay,
+  ldm2im: LDM2IM,
   gridsite: Gridsite,
   caddie: Caddie,
   "digit-reader": DigitReader,
@@ -397,7 +399,17 @@ const demos = {
 export default function Demo({ slug }) {
   const Component = demos[slug];
   return (
-    <Suspense fallback={<p>Loading demo…</p>}>
+    <Suspense
+      fallback={
+        slug === "ldm2im" ? (
+          <div className="demo ridge-loading" role="status">
+            Generating Alpine Ridge…
+          </div>
+        ) : (
+          <p>Loading demo…</p>
+        )
+      }
+    >
       <Component />
     </Suspense>
   );

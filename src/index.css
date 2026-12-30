@@ -653,3 +653,47 @@ video {
 #now a {
   color: var(--accent);
 }
+
+.ridge {
+  gap: 12px;
+}
+.ridge-loading {
+  min-height: calc(clamp(235px, 27vw, 315px) + 51px);
+  place-content: center;
+  text-align: center;
+}
+.ridge-scene {
+  position: relative;
+}
+.ridge canvas {
+  width: 100%;
+  height: clamp(235px, 27vw, 315px);
+  cursor: grab;
+  background: radial-gradient(ellipse, #19212f, #0b0e15);
+}
+.ridge canvas:active {
+  cursor: grabbing;
+}
+.ridge-count,
+.ridge-scale {
+  position: absolute;
+  color: #d7dfe9;
+  font: 11px var(--font-mono);
+  pointer-events: none;
+}
+.ridge-count {
+  left: 14px;
+  top: 12px;
+}
+.ridge-scale {
+  bottom: 12px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ridge-scale i {
+  height: 4px;
+  width: 70px;
+  border-radius: 2px;
+}
