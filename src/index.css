@@ -764,11 +764,6 @@ video {
   aspect-ratio: 9/16;
 }
 @media (max-width: 520px) {
-  .picker {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: 2px;
-  }
   .rig-media {
     grid-template-columns: minmax(0, 1fr);
   }

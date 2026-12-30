@@ -9,7 +9,6 @@ export const person = {
 export const projects = [
   {
     slug: "folio",
-    featured: true,
     title: "Folio",
     type: "Document review",
     demo: "Review an invoice",
@@ -28,7 +27,6 @@ export const projects = [
   },
   {
     slug: "pulse",
-    featured: true,
     title: "Pulse",
     type: "API monitoring",
     demo: "Payments API",

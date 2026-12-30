@@ -38,7 +38,7 @@ function ProjectIcon({ slug }) {
 export default function Work() {
   const { state } = useLocation();
   const [project, select] = useState(
-    () => featured.find((p) => p.slug === state?.selected) ?? featured[1],
+    () => featured.find((p) => p.slug === state?.selected) ?? featured[0],
   );
   const path = "/work/" + project.slug;
   return (
