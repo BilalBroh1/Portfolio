@@ -67,6 +67,7 @@ export const projects = [
   {
     slug: "ldm2im",
     featured: true,
+    demoLabel: "Project",
     title: "LDM2IM",
     type: "LiDAR point cloud viewer",
     demo: "Alpine Ridge",
@@ -82,6 +83,40 @@ export const projects = [
       "The full viewer supports files with up to two million points. You can filter out weak readings and duplicates, then export the remaining points as CSV or PLY.",
     instruction:
       "Drag to orbit the generated landscape. Tap a point to check its elevation, or switch to the top view to trace the river.",
+  },
+  {
+    slug: "so101",
+    featured: true,
+    demoLabel: "Camera captures",
+    title: "SO-101",
+    type: "Robotic sorting arm",
+    demo: "Sorting vision",
+    description:
+      "Pick out a green cylinder among five pieces and watch the SO-101 arm move it into the collection box.",
+    tags: ["Python", "OpenCV", "NumPy", "LeRobot"],
+    github: person.github + "/SO101Arm",
+    instruction:
+      "Select a piece in the photo or filter by color and shape. Switch captures to see where the same target appears on the board.",
+    overview:
+      "The sorting arm needs to distinguish a green cylinder from a green cube and a green triangular prism. An overhead camera gives the vision dashboard a view of the pieces and the collection box.",
+    implementation:
+      "OpenCV uses a grid of dots spaced 50 mm apart to correct the camera perspective. The software separates regions by color and compares their outlines with projected shapes. The fit score measures how closely the outlines overlap. A fixed outline marks the box opening.",
+    result:
+      "In both camera captures, three pieces match green. Adding the cylinder filter narrows the selection to one piece, even after the pieces change places. The pickup video shows the physical arm gripping the cylinder and releasing it into the box.",
+    videos: [
+      {
+        title: "Sorting dashboard",
+        description:
+          "The camera view labels each piece. The panel shows its color and shape, and an outline marks the collection box.",
+        src: "/videos/so101-ui.mp4",
+      },
+      {
+        title: "Green cylinder pickup",
+        description:
+          "The green cylinder moves after the pickup command. The arm grabs it at its new position and drops it into the collection box.",
+        src: "/videos/so101-pickup.mp4",
+      },
+    ],
   },
   {
     slug: "gridsite",
@@ -156,5 +191,14 @@ export const projects = [
   },
 ].map((project) => ({
   ...project,
-  video: "/videos/" + project.slug.replaceAll("-", "") + ".mp4",
+  videos: project.videos ?? [
+    {
+      title: "Demo video",
+      description:
+        project.slug === "gridsite"
+          ? "Walkthrough of the validation results explorer."
+          : project.type + " walkthrough.",
+      src: "/videos/" + project.slug.replaceAll("-", "") + ".mp4",
+    },
+  ],
 }));

@@ -58,7 +58,7 @@ export default function Work() {
             <h3>{project.demo}</h3>
             <div className="tools">
               <Link className="play" to={path + "#video"}>
-                Video
+                {project.videos.length > 1 ? "Videos" : "Video"}
               </Link>
               <Link className="details-link" to={path}>
                 View project →
@@ -67,8 +67,7 @@ export default function Work() {
           </div>
           <Demo key={project.slug} slug={project.slug} />
           <div className="stack">
-            {project.slug === "ldm2im" ? "Project" : "Simulation"} ·{" "}
-            {project.tags.join(" · ")}
+            {project.demoLabel ?? "Simulation"} · {project.tags.join(" · ")}
           </div>
         </article>
       </section>

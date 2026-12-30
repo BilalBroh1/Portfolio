@@ -471,7 +471,8 @@ video {
     border: 0;
     justify-content: center;
     padding: 12px 0;
-    font-size: 17px;
+    font-size: clamp(14px, 4.25vw, 17px);
+    white-space: nowrap;
   }
   .picker small,
   .picker [aria-pressed="true"]:after,

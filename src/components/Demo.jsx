@@ -3,6 +3,7 @@ import samples from "../data/battery.json";
 
 const DigitReader = lazy(() => import("./DigitReader"));
 const LDM2IM = lazy(() => import("./LDM2IM"));
+const SortingVision = lazy(() => import("./SortingVision"));
 
 function Folio() {
   const [number, setNumber] = useState("FS-104B");
@@ -391,6 +392,7 @@ const demos = {
   pulse: Pulse,
   relay: Relay,
   ldm2im: LDM2IM,
+  so101: SortingVision,
   gridsite: Gridsite,
   caddie: Caddie,
   "digit-reader": DigitReader,

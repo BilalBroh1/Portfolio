@@ -26,7 +26,7 @@ export default function ProjectPage() {
         <div className="tools">
           <a href="#demo">Try demo ↓</a>
           <a href="#video" className="play">
-            Watch video
+            {project.videos.length > 1 ? "Watch videos" : "Watch video"}
           </a>
           {project.github && (
             <a
@@ -50,24 +50,26 @@ export default function ProjectPage() {
           <Demo slug={slug} />
         </article>
       </section>
-      <section className="split section" id="video">
-        <div>
-          <h2 className="eyebrow">Demo video</h2>
-          <p>
-            {slug === "gridsite"
-              ? "Walkthrough of the validation results explorer."
-              : project.type + " walkthrough."}
-          </p>
-        </div>
-        <video
-          aria-label={project.title + " demo video"}
-          src={project.video}
-          poster={project.video.replace(".mp4", ".webp")}
-          controls
-          playsInline
-          preload="none"
-        />
-      </section>
+      {project.videos.map(({ title, description, src }, i) => (
+        <section
+          className="split section"
+          id={i ? "video-" + (i + 1) : "video"}
+          key={src}
+        >
+          <div>
+            <h2 className="eyebrow">{title}</h2>
+            <p>{description}</p>
+          </div>
+          <video
+            aria-label={project.title + " " + title}
+            src={src}
+            poster={src.replace(".mp4", ".webp")}
+            controls
+            playsInline
+            preload="none"
+          />
+        </section>
+      ))}
       <section className="split section">
         <div>
           <h2 className="eyebrow">About the project</h2>
