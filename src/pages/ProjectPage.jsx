@@ -1,11 +1,12 @@
 import { useEffect } from "react";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { projects } from "../data/content";
 import Demo from "../components/Demo";
 import FollowerArm from "../components/FollowerArm";
 
 export default function ProjectPage() {
   const { slug } = useParams();
+  const { state } = useLocation();
   const index = projects.findIndex((p) => p.slug === slug);
   const project = projects[index];
   useEffect(() => {
@@ -16,10 +17,10 @@ export default function ProjectPage() {
   return (
     <main className="wrap project" key={slug}>
       <Link
-        to={project.featured ? "/#work" : "/#more"}
+        to={state?.fromSelectedWork ? "/#work" : "/#more"}
         state={{ selected: slug }}
       >
-        ← All projects
+        ← {state?.fromSelectedWork ? "Selected work" : "All projects"}
       </Link>
       <div className="intro">
         <h1>{project.title}</h1>
