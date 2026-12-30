@@ -1,9 +1,4 @@
 import {
-  DirectionalLight,
-  HemisphereLight,
-  OrthographicCamera,
-  Scene,
-  WebGLRenderer,
   Group,
   Mesh,
   MeshBasicMaterial,
@@ -12,6 +7,7 @@ import {
 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { createTurntable } from "./turntable";
 
 // A soft contact shadow attached to the base stays on the floor as the arm turns.
 function baseShadow() {
@@ -37,66 +33,10 @@ function baseShadow() {
   return mesh;
 }
 
-export async function createArmScene(context) {
+export async function createScene(context) {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const model = await loader.loadAsync("/models/so101.glb");
-  const renderer = new WebGLRenderer({
-    canvas: context.canvas,
-    context,
-    alpha: true,
-  });
-  renderer.setPixelRatio(Math.min(2.5, Math.max(1.5, window.devicePixelRatio)));
-  renderer.setSize(360, 360, false);
-  const scene = new Scene();
-  const camera = new OrthographicCamera(-0.184, 0.184, 0.184, -0.184, 0.01, 4);
-  camera.position.set(0, 0.215, 1);
-  camera.lookAt(0, 0, 0);
-  const arm = new Group();
-  arm.rotation.y = -0.56;
-  arm.add(model.scene, baseShadow());
-  scene.add(arm, new HemisphereLight(0xe7f0ff, 0xffeddc, 1.32));
-  const light = (color, intensity, x, y, z) => {
-    const lamp = new DirectionalLight(color, intensity);
-    lamp.position.set(x, y, z);
-    scene.add(lamp);
-  };
-  light(0xfff6e4, 3.5, 3, 5, 3);
-  light(0xc9ddff, 1.8, -4, 1, 2);
-  light(0xf3f8ff, 5.2, -2, 3, -4);
-
-  let frame, last;
-  const render = () => renderer.render(scene, camera);
-  function spin(time) {
-    const elapsed = Math.min(80, time - last);
-    if (elapsed >= 1000 / 30) {
-      arm.rotation.y += (elapsed * Math.PI) / 10000;
-      last = time;
-      render();
-    }
-    frame = requestAnimationFrame(spin);
-  }
-  render();
-  return {
-    play(running) {
-      cancelAnimationFrame(frame);
-      if (running) {
-        last = performance.now();
-        frame = requestAnimationFrame(spin);
-      }
-    },
-    turn(radians) {
-      arm.rotation.y += radians;
-      render();
-    },
-    dispose() {
-      cancelAnimationFrame(frame);
-      arm.traverse((obj) => {
-        if (!obj.isMesh) return;
-        obj.geometry.dispose();
-        obj.material.map?.dispose();
-        obj.material.dispose();
-      });
-      renderer.dispose();
-    },
-  };
+  const turntable = new Group();
+  turntable.add(model.scene, baseShadow());
+  return createTurntable(context, turntable, { radius: 0.184, angle: -0.56 });
 }

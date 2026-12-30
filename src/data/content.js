@@ -98,7 +98,7 @@ export const projects = [
     instruction:
       "Select a piece in the photo or filter by color and shape. Switch captures to see where the same target appears on the board.",
     overview:
-      "The sorting arm needs to distinguish a green cylinder from a green cube and a green triangular prism. An overhead camera gives the vision dashboard a view of the pieces and the collection box.",
+      "I built this sorting arm with an electrical engineer. The vision system needs to distinguish a green cylinder from a green cube and a green triangular prism. An overhead camera gives the vision dashboard a view of the pieces and the collection box.",
     implementation:
       "OpenCV uses a grid of dots spaced 50 mm apart to correct the camera perspective. The software separates regions by color and compares their outlines with projected shapes. The fit score measures how closely the outlines overlap. A fixed outline marks the box opening.",
     result:
@@ -115,6 +115,36 @@ export const projects = [
         description:
           "The green cylinder moves after the pickup command. The arm grabs it at its new position and drops it into the collection box.",
         src: "/videos/so101-pickup.mp4",
+      },
+    ],
+  },
+  {
+    slug: "ddu",
+    title: "DDU",
+    featured: true,
+    type: "Sim racing display",
+    demo: "296 GT3 dash",
+    description:
+      "A replica of the Bosch driver display unit in the Ferrari 296 GT3, built for a sim racing rig.",
+    tags: ["CAD", "3D printing", "PETG", "Acrylic"],
+    instruction:
+      "Move the RPM slider to light the LEDs, then shift up or down. The demo simulates six forward gears and neutral. Speed is in km/h.",
+    overview:
+      "I worked with an electrical engineer to build a display that sits just above the steering wheel. The selected gear fills the center of the screen, with speed and engine data on either side. A row of LEDs tells the driver when to shift.",
+    implementation:
+      "A three-piece printed enclosure holds the display and 1.5 mm acrylic light diffusers. A slotted bridge connects the housing to a Simagic Alpha EVO Pro wheelbase and lets the driver adjust its height.",
+    result:
+      "Early prototypes had misaligned edges, tight diffuser pockets and obstructions along the cable path. Revised plates made room for the wiring and acrylic. After checking the fit with two full-size test gauges, we mounted the display above the wheel and tested it on the rig.",
+    photo: {
+      src: "/images/ddu-mounted.webp",
+      alt: "The finished DDU mounted above the Simagic wheel, showing its Bosch startup screen",
+    },
+    videos: [
+      {
+        title: "On the rig",
+        description:
+          "The mounted display at startup and in use. Watch the shift lights build as the engine revs, then drop as the driver shifts into second.",
+        src: "/videos/ddu.mp4",
       },
     ],
   },

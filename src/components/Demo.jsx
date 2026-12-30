@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import samples from "../data/battery.json";
 
+const DduDemo = lazy(() => import("./DduDemo"));
 const DigitReader = lazy(() => import("./DigitReader"));
 const LDM2IM = lazy(() => import("./LDM2IM"));
 const SortingVision = lazy(() => import("./SortingVision"));
@@ -393,12 +394,13 @@ const demos = {
   relay: Relay,
   ldm2im: LDM2IM,
   so101: SortingVision,
+  ddu: DduDemo,
   gridsite: Gridsite,
   caddie: Caddie,
   "digit-reader": DigitReader,
   "battery-pack-soh": Battery,
 };
-export default function Demo({ slug }) {
+export default function Demo({ slug, displayRef }) {
   const Component = demos[slug];
   return (
     <Suspense
@@ -412,7 +414,7 @@ export default function Demo({ slug }) {
         )
       }
     >
-      <Component />
+      <Component displayRef={displayRef} />
     </Suspense>
   );
 }

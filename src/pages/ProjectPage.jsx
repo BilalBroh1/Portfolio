@@ -1,11 +1,12 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { projects } from "../data/content";
 import Demo from "../components/Demo";
-import FollowerArm from "../components/FollowerArm";
+import ModelViewer from "../components/ModelViewer";
 
 export default function ProjectPage() {
   const { slug } = useParams();
+  const [display, setDisplay] = useState(null);
   const { state } = useLocation();
   const index = projects.findIndex((p) => p.slug === slug);
   const project = projects[index];
@@ -49,7 +50,7 @@ export default function ProjectPage() {
         </div>
         <article className="playground">
           <h3>{project.demo}</h3>
-          <Demo slug={slug} />
+          <Demo slug={slug} displayRef={setDisplay} />
         </article>
       </section>
       {project.videos.map(({ title, description, src }, i) => (
@@ -62,21 +63,45 @@ export default function ProjectPage() {
             <h2 className="eyebrow">{title}</h2>
             <p>{description}</p>
           </div>
-          <video
-            aria-label={project.title + " " + title}
-            src={src}
-            poster={src.replace(".mp4", ".webp")}
-            controls
-            playsInline
-            preload="none"
-          />
+          <div className={project.photo ? "rig-media" : undefined}>
+            {project.photo && (
+              <img
+                src={project.photo.src}
+                alt={project.photo.alt}
+                loading="lazy"
+                width="1080"
+                height="1440"
+              />
+            )}
+            <video
+              aria-label={project.title + " " + title}
+              src={src}
+              poster={src.replace(".mp4", ".webp")}
+              controls
+              playsInline
+              preload="none"
+            />
+          </div>
         </section>
       ))}
       <section className="split section">
         <div>
           <h2 className="eyebrow">About the project</h2>
           <p>{project.tags.join(" · ")}</p>
-          {slug === "so101" && <FollowerArm />}
+          {slug === "so101" && (
+            <ModelViewer
+              name="SO-101 follower"
+              poster="/models/so101.webp"
+              source="https://github.com/TheRobotStudio/SO-ARM100/tree/main/Simulation/SO101"
+            />
+          )}
+          {slug === "ddu" && display && (
+            <ModelViewer
+              display={display}
+              name="296 GT3 replica"
+              poster="/models/ddu.webp"
+            />
+          )}
         </div>
         <div className="prose">
           <h3>What it does</h3>

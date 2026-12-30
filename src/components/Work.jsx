@@ -12,6 +12,7 @@ function ProjectIcon({ slug }) {
     ldm2im: "M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10",
     so101:
       "M2 21h10M5 21v-4h4v4M6 17 3 8l2-2 10-3 2 2 1 5M9 17 6 9l8-3 1 5M14 15l1-4 5-1 2 3",
+    ddu: "M2 6Q12 2 22 6V17L20 20H4L2 17ZM6 9H18V17H6ZM9 6.5H15",
     gridsite: "M2 19h20M2 13l5-6 5 6 4-9 6 5M2 16l6-5 5 5 5-7 4 4",
     caddie: "M10 18V2l10 4-10 4M6 15c-7 2-4 6 5 6s13-4 4-6",
     "digit-reader": "M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M8 8h8l-5 9",

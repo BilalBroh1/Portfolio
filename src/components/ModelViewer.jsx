@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 
-export default function FollowerArm() {
+export default function ModelViewer({ display, name, source, poster }) {
   const canvas = useRef(null);
   const drag = useRef(null);
   const reduced = useReducedMotion();
@@ -29,8 +29,10 @@ export default function FollowerArm() {
       antialias: true,
     });
     if (!context) return;
-    import("./armScene")
-      .then(({ createArmScene }) => (disposed ? null : createArmScene(context)))
+    (display ? import("../ddu/model") : import("./armScene"))
+      .then(({ createScene }) =>
+        disposed ? null : createScene(context, display),
+      )
       .then((result) => {
         if (!result) return;
         if (disposed) return result.dispose();
@@ -44,7 +46,7 @@ export default function FollowerArm() {
       disposed = true;
       scene?.dispose();
     };
-  }, [requested]);
+  }, [requested, display]);
 
   useEffect(() => {
     viewer?.play(visible && !paused && drag.current === null);
@@ -76,21 +78,15 @@ export default function FollowerArm() {
   }
 
   return (
-    <figure className="follower">
-      <div className="follower-stage">
-        {!viewer && (
-          <img
-            src="/models/so101.webp"
-            loading="lazy"
-            alt="SO-101 follower arm with its gripper open"
-          />
-        )}
+    <figure className="model-viewer">
+      <div className="model-viewer-stage">
+        {!viewer && <img src={poster} loading="lazy" alt={name} />}
         <canvas
           ref={canvas}
           tabIndex={viewer ? 0 : -1}
           aria-hidden={!viewer}
           role="img"
-          aria-label="3D SO-101 follower arm. Drag or press the left and right arrow keys to rotate."
+          aria-label={`3D ${name}. Drag or press the left and right arrow keys to rotate.`}
           onPointerDown={start}
           onPointerMove={move}
           onLostPointerCapture={end}
@@ -98,14 +94,18 @@ export default function FollowerArm() {
         />
       </div>
       <figcaption className="row">
-        <a
-          href="https://github.com/TheRobotStudio/SO-ARM100/tree/main/Simulation/SO101"
-          target="_blank"
-          rel="noreferrer"
-          className="external"
-        >
-          SO-101 follower
-        </a>
+        {source ? (
+          <a
+            href={source}
+            target="_blank"
+            rel="noreferrer"
+            className="external"
+          >
+            {name}
+          </a>
+        ) : (
+          <span>{name}</span>
+        )}
         {viewer && (
           <button
             onClick={() => setPaused(!paused)}
